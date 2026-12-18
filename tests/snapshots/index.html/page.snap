@@ -82,9 +82,6 @@ source: index.html
   font-size: 20px;
   }
   }
-  .icons-social i {
-  font-size: 3em;
-  }
   /* Custom Styles */
   main {
   display: flex;
@@ -105,19 +102,11 @@ source: index.html
   font-weight: 100;
   }
   .icons-social i {
+  font-size: 3em;
   padding: 10px;
   }
   .icons-social a {
   text-decoration: none;
-  }
-  .devto {
-  margin-bottom: -0.20rem;
-  }
-  .devto svg {
-  margin-bottom: -0.20rem;
-  margin-left: 0.675rem;;
-  width: 2.65rem;
-  height: 2.65rem;
   }
 
 --- css css/themes/grey-white.css ---
@@ -128,7 +117,4 @@ source: index.html
   }
   .icons-social a {
   color: #FAFAFA;
-  }
-  .icons-social a svg path{
-  fill: #FAFAFA;
   }
