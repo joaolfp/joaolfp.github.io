@@ -1,0 +1,5 @@
+.DS_Store
+*.snap.new
+*.png.new
+*.diff.png
+mise.local.toml

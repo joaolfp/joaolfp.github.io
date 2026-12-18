@@ -1,0 +1,17 @@
+[settings]
+lockfile = true
+
+[tools]
+"cargo:html-snap" = { version = "0.3.0", features = "cli" }
+
+[tasks.snap]
+description = "Check HTML snapshots"
+run = "cargo html-snap test"
+
+[tasks."snap:accept"]
+description = "Record new and changed HTML snapshots"
+run = "cargo html-snap test --accept"
+
+[tasks."snap:review"]
+description = "Review pending HTML snapshot changes"
+run = "cargo html-snap review"
