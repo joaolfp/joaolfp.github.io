@@ -3,9 +3,9 @@
 lockfile_version = 5
 
 [[tools."cargo:html-snap"]]
-version = "0.3.0"
+version = "0.8.0"
 backend = "cargo:html-snap"
-specifiers = ["0.3.0"]
+specifiers = ["0.8.0"]
 
 [tools."cargo:html-snap".options]
 features = "cli"
