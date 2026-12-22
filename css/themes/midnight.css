@@ -1,0 +1,16 @@
+:root {
+  color-scheme: dark;
+  --background: #0f172a;
+  --text: #f8fafc;
+  --muted: #a8b6cc;
+  --blue: #3b82f6;
+  --orange: #f97316;
+}
+
+body {
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 26% 15%, #2563eb26, transparent 55%),
+    radial-gradient(ellipse at 85% 92%, #f973161a, transparent 50%),
+    var(--background);
+}

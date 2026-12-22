@@ -2,35 +2,46 @@
 source: index.html
 ---
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta content="IE=edge" http-equiv="X-UA-Compatible">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>João Lucas</title>
-    <link href="https://fonts.googleapis.com/css?family=Reem+Kufi|Roboto:300" rel="stylesheet">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="#0f172a" name="theme-color">
+    <title>João Lucas · Software Developer</title>
     <link href="https://use.fontawesome.com/releases/v5.13.1/css/all.css" rel="stylesheet">
     <link href="css/reset.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
-    <link href="css/themes/grey-white.css" rel="stylesheet">
+    <link href="css/themes/midnight.css" rel="stylesheet">
   </head>
   <body>
     <main>
-      <div>
-        <img height="300" src="img/photo.jpeg" width="300">
+      <div class="portrait">
+        <img alt="João Lucas" height="180" src="img/photo.jpeg" width="180">
       </div>
-      <div class="intro">Hello, I'm João Lucas!</div>
-      <div class="tagline">iOS Developer at Accenture | Open Source in Heroes of Code</div>
-      <div class="icons-social">
-        <a href="https://github.com/joaolfp" target="_blank">
-          <i aria-hidden="true" class="fab fa-github" title="Github"></i>
-          <span class="sr-only">Github</span>
+      <p class="greeting">
+        Hello
+        <span aria-hidden="true">👋</span>
+      </p>
+      <h1>João Lucas</h1>
+      <p class="bio">
+        Building personal projects with Rust, Swift, shell scripts, Python, and more
+        <br>
+        iOS Developer at
+        <a href="https://www.accenture.com/">Accenture</a>
+        <br>
+        Open Source at
+        <a class="community" href="https://github.com/heroesofcode">Heroes of Code</a>
+      </p>
+      <nav aria-label="Social profiles">
+        <a href="https://github.com/joaolfp" rel="noopener" target="_blank">
+          <i aria-hidden="true" class="fab fa-github"></i>
+          GitHub
         </a>
-        <a href="https://www.linkedin.com/in/joaolfp/" target="_blank">
-          <i aria-hidden="true" class="fab fa-linkedin" title="LinkedIn"></i>
-          <span class="sr-only">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/joaolfp/" rel="noopener" target="_blank">
+          <i aria-hidden="true" class="fab fa-linkedin"></i>
+          LinkedIn
         </a>
-      </div>
+      </nav>
     </main>
   </body>
 </html>
@@ -58,63 +69,122 @@ source: index.html
   }
 
 --- css css/styles.css ---
-  /* Typography */
   html {
-  font-family: 'Roboto', sans-serif;
+  font: 100%/1.5 system-ui, sans-serif;
   }
-  @media (min-width: 576px) {
-  html {
-  font-size: 14px;
-  }
-  }
-  @media (min-width: 768px) {
-  html {
-  font-size: 16px;
-  }
-  }
-  @media (min-width: 992px) {
-  html {
-  font-size: 18px;
-  }
-  }
-  @media (min-width: 1200px) {
-  html {
-  font-size: 20px;
-  }
-  }
-  /* Custom Styles */
   main {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  align-items: center;
   justify-content: center;
-  padding: 0 30px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem 1rem;
   text-align: center;
   }
-  main > .intro {
-  font-family: 'Reem Kufi', sans-serif;
-  font-size: 3.75em;
-  font-weight: 600;
+  .portrait {
+  width: clamp(8rem, 22vh, 11.25rem);
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(130deg, var(--blue) 15%, var(--orange));
+  box-shadow: 0 0 55px #3b82f624;
   }
-  main > .tagline {
-  font-size: 1.5rem;
-  margin: 1.5rem 0;
-  font-weight: 100;
+  .portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 5px solid var(--background);
+  border-radius: inherit;
   }
-  .icons-social i {
-  font-size: 3em;
-  padding: 10px;
+  .greeting {
+  margin: 1.75rem 0 0.25rem;
+  font-size: 1.25rem;
   }
-  .icons-social a {
+  h1 {
+  font-size: clamp(2.75rem, 10vw, 5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  }
+  .bio {
+  text-wrap: balance;
+  margin: 1rem 0 2rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  line-height: 1.7;
+  }
+  a {
   text-decoration: none;
+  font-weight: 600;
+  color: var(--blue);
+  }
+  .community {
+  color: var(--orange);
+  }
+  .bio a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  }
+  a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  }
+  nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  }
+  nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: clamp(8rem, 39vw, 9.5rem);
+  padding: 0.8rem 0;
+  border-radius: 2rem;
+  border: 1px solid #ffffff38;
+  background: #ffffff0a;
+  color: var(--text);
+  }
+  nav i {
+  font-size: 1.3rem;
+  }
+  nav a:hover {
+  background: #3b82f620;
+  border-color: var(--blue);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+  main {
+  animation: appear 450ms ease-out;
+  }
+  nav a {
+  transition: transform 180ms, background 180ms, border-color 180ms;
+  }
+  nav a:hover {
+  transform: translateY(-3px);
+  }
+  }
+  @keyframes appear {
+  from {
+  opacity: 0.85;
+  }
   }
 
---- css css/themes/grey-white.css ---
-  /* Theme */
-  main {
-  background: #485564;
-  color: #FAFAFA;
+--- css css/themes/midnight.css ---
+  :root {
+  color-scheme: dark;
+  --background: #0f172a;
+  --text: #f8fafc;
+  --muted: #a8b6cc;
+  --blue: #3b82f6;
+  --orange: #f97316;
   }
-  .icons-social a {
-  color: #FAFAFA;
+  body {
+  color: var(--text);
+  background:
+  radial-gradient(ellipse at 26% 15%, #2563eb26, transparent 55%),
+  radial-gradient(ellipse at 85% 92%, #f973161a, transparent 50%),
+  var(--background);
   }

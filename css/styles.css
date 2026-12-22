@@ -1,61 +1,120 @@
-/* Typography */
-
 html {
-	font-family: 'Roboto', sans-serif;
+  font: 100%/1.5 system-ui, sans-serif;
 }
-
-@media (min-width: 576px) {
-	html {
-		font-size: 14px;
-	}
-}
-
-@media (min-width: 768px) {
-	html {
-		font-size: 16px;
-	}
-}
-
-@media (min-width: 992px) {
-	html {
-		font-size: 18px;
-	}
-}
-
-@media (min-width: 1200px) {
-	html {
-		font-size: 20px;
-	}
-}
-
-/* Custom Styles */
 
 main {
-	display: flex;
-	flex-direction: column;
-	min-height: 100vh;
-	justify-content: center;
-	padding: 0 30px;
-	text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem 1rem;
+  text-align: center;
 }
 
-main > .intro {
-	font-family: 'Reem Kufi', sans-serif;
-	font-size: 3.75em;
-	font-weight: 600;
+.portrait {
+  width: clamp(8rem, 22vh, 11.25rem);
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(130deg, var(--blue) 15%, var(--orange));
+  box-shadow: 0 0 55px #3b82f624;
 }
 
-main > .tagline {
-	font-size: 1.5rem;
-	margin: 1.5rem 0;
-	font-weight: 100;
+.portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 5px solid var(--background);
+  border-radius: inherit;
 }
 
-.icons-social i {
-	font-size: 3em;
-	padding: 10px;
+.greeting {
+  margin: 1.75rem 0 0.25rem;
+  font-size: 1.25rem;
 }
 
-.icons-social a {
+h1 {
+  font-size: clamp(2.75rem, 10vw, 5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+
+.bio {
+  text-wrap: balance;
+  margin: 1rem 0 2rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  line-height: 1.7;
+}
+
+a {
   text-decoration: none;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.community {
+  color: var(--orange);
+}
+
+.bio a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: clamp(8rem, 39vw, 9.5rem);
+  padding: 0.8rem 0;
+  border-radius: 2rem;
+  border: 1px solid #ffffff38;
+  background: #ffffff0a;
+  color: var(--text);
+}
+
+nav i {
+  font-size: 1.3rem;
+}
+
+nav a:hover {
+  background: #3b82f620;
+  border-color: var(--blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: appear 450ms ease-out;
+  }
+
+  nav a {
+    transition: transform 180ms, background 180ms, border-color 180ms;
+  }
+
+  nav a:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.85;
+  }
 }
